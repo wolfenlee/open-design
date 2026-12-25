@@ -103,3 +103,12 @@ deploy/agent-bins/
 # Python bytecode from workflow helper self-checks / local compile.
 __pycache__/
 *.py[cod]
+
+# Next.js regenerates apps/web/next-env.d.ts on every dev/build invocation with
+# content that depends on the invocation context (distDir is redirected per
+# tools-dev namespace in dev, back to `.next` in builds). Tracking it made every
+# `tools-dev` web start dirty the worktree and trip deployment ff-only gates.
+# Both the web sidecar (`apps/web/sidecar/server.ts` prepareNextApp) and the
+# packaged build (`tools/pack/src/workspace-build.ts`) already snapshot/restore
+# it best-effort; ignoring the generated file removes the race entirely.
+apps/web/next-env.d.ts
